@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>spdc design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0,0&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--spdc-navy); color: var(--spdc-on-dark); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--spdc-font-text); font-size: var(--spdc-text-body); line-height: 1.5; }
+  main { max-width: 60rem; margin: 0 auto; padding: var(--spdc-space-16) var(--spdc-space-6) var(--spdc-space-24); }
+  h1, h2, h3 { font-family: var(--spdc-font-display); font-weight: var(--spdc-display-weight); font-optical-sizing: auto; font-variation-settings: var(--spdc-display-variation); letter-spacing: var(--spdc-display-tracking); margin: 0; }
+  h1 { font-size: var(--spdc-text-h1); line-height: 1.05; }
+  h2 { font-size: var(--spdc-text-h2); line-height: 1.15; margin-top: var(--spdc-space-24); margin-bottom: var(--spdc-space-4); }
+  h3 { font-size: var(--spdc-text-h3); line-height: 1.2; margin-top: var(--spdc-space-12); margin-bottom: var(--spdc-space-3); }
+  p { margin: 0 0 var(--spdc-space-4); max-width: 68ch; color: var(--spdc-on-dark-dim); }
+  .lead { font-size: var(--spdc-text-lead); line-height: 1.4; margin-top: var(--spdc-space-4); }
+  .accent { color: var(--spdc-green); }
+  code, .mono { font-family: var(--spdc-font-mono); font-size: var(--spdc-text-small); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: var(--spdc-space-3) var(--spdc-space-4) var(--spdc-space-3) 0; border-top: 1px solid var(--spdc-on-dark-faint); vertical-align: middle; }
+  th { font-weight: 500; font-size: var(--spdc-text-small); color: var(--spdc-on-dark-muted); border-top: 0; }
+  td { color: var(--spdc-on-dark-dim); }
+  td strong { color: var(--spdc-on-dark); font-weight: 500; }
+  .scroll { overflow-x: auto; }
+  .chip { display: inline-block; width: var(--spdc-space-12); height: var(--spdc-space-8); border: 1px solid var(--spdc-on-dark-faint); vertical-align: middle; }
+  .specimen td:first-child { width: 9rem; white-space: nowrap; }
+  .specimen .sample { color: var(--spdc-on-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; width: 100%; }
+  .display { font-family: var(--spdc-font-display); font-weight: 600; font-variation-settings: var(--spdc-display-variation); letter-spacing: var(--spdc-display-tracking); line-height: 1.05; }
+  .label { font-family: var(--spdc-font-mono); font-size: var(--spdc-text-label); text-transform: uppercase; letter-spacing: var(--spdc-mono-tracking); }
+  .bars { display: flex; flex-direction: column; gap: var(--spdc-space-2); margin: 0; padding: 0; list-style: none; }
+  .bars li { display: flex; align-items: center; gap: var(--spdc-space-4); color: var(--spdc-on-dark-dim); }
+  .bars .n { width: 4rem; flex: none; }
+  .bars .bar { height: var(--spdc-space-3); background: var(--spdc-paper); flex: none; }
+  .radii { display: flex; flex-wrap: wrap; gap: var(--spdc-space-6); }
+  .radii div { width: 8rem; padding: var(--spdc-space-6) var(--spdc-space-4); background: var(--spdc-navy-lift); color: var(--spdc-on-dark-dim); }
+  /* The matchup: a real decision, split by the seam. */
+  .matchup { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--spdc-space-8); align-items: center; padding: var(--spdc-space-16) 0; }
+  .matchup .side { font-size: var(--spdc-text-h1); }
+  .matchup .lose { color: var(--spdc-struck); text-decoration: line-through; text-decoration-thickness: 2px; text-align: right; }
+  .matchup .win { text-decoration: underline; text-decoration-color: var(--spdc-green-bright); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .seam { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: var(--spdc-space-2); }
+  .seam::before, .seam::after { content: ""; flex: 1; width: 1px; background: var(--spdc-on-dark-faint); min-height: var(--spdc-space-8); }
+  .seam span { color: var(--spdc-green-bright); }
+  .light { background: var(--spdc-surface); color: var(--spdc-on-light); padding: var(--spdc-space-12) var(--spdc-space-6); margin: var(--spdc-space-12) calc(-1 * var(--spdc-space-6)) 0; }
+  .light p { color: var(--spdc-on-light-dim); }
+  .light h3 { margin-top: 0; }
+  ul.rules { margin: 0; padding-left: var(--spdc-space-6); color: var(--spdc-on-dark-dim); max-width: 68ch; }
+  ul.rules li { margin-bottom: var(--spdc-space-2); }
+  footer { margin-top: var(--spdc-space-24); color: var(--spdc-on-dark-muted); font-size: var(--spdc-text-small); }
+  @media (max-width: 40rem) {
+    h1 { font-size: var(--spdc-text-h2); }
+    h2 { margin-top: var(--spdc-space-16); }
+    .matchup { gap: var(--spdc-space-4); }
+    .matchup .side { font-size: var(--spdc-text-h3); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>The spdc design system, built for <span class="accent">gravitas</span></h1>
+  <p class="lead">Duke navy, one rationed green, Fraunces and IBM Plex, sharp corners and flat grounds. Version 0.2. The values on this page come from <code>tokens.css</code>.</p>
+
+  <h2>Color</h2>
+  <p>One ground dominates: navy by default, ink for the starkest beats, one light breather per sequence. Grounds are flat.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th scope="col">Swatch</th><th scope="col">Name</th><th scope="col">Hex</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip" style="background:var(--spdc-navy)"></span></td><td><strong>Duke Navy</strong></td><td class="mono">#001A57</td><td>Primary ground</td></tr>
+      <tr><td><span class="chip" style="background:var(--spdc-ink)"></span></td><td><strong>Matte Ink</strong></td><td class="mono">#0B0B0D</td><td>Deep ground, stark moments</td></tr>
+      <tr><td><span class="chip" style="background:var(--spdc-green)"></span></td><td><strong>Whaler Green</strong></td><td class="mono">#009A4E</td><td>The one accent. Large text only.</td></tr>
+      <tr><td><span class="chip" style="background:var(--spdc-paper)"></span></td><td><strong>Paper White</strong></td><td class="mono">#FFFFFF</td><td>Type on dark, primary light ground</td></tr>
+      <tr><td><span class="chip" style="background:var(--spdc-surface)"></span></td><td><strong>Surface Light</strong></td><td class="mono">#F3F5FA</td><td>Cool secondary light ground</td></tr>
+      <tr><td><span class="chip" style="background:var(--spdc-green-bright)"></span></td><td><strong>Green Bright</strong></td><td class="mono">#00B85C</td><td>Fine green on dark: tick, underline, small text</td></tr>
+      <tr><td><span class="chip" style="background:var(--spdc-navy-lift)"></span></td><td><strong>Navy Lift</strong></td><td class="mono">#06255F</td><td>Panel separation on navy</td></tr>
+      <tr><td><span class="chip" style="background:var(--spdc-struck)"></span></td><td><strong>Struck</strong></td><td class="mono">#8995B3</td><td>Matchup loser, dark grounds only</td></tr>
+      <tr><td><span class="chip" style="background:var(--spdc-struck-light)"></span></td><td><strong>Struck Light</strong></td><td class="mono">#6A6E78</td><td>Matchup loser, light grounds</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Text colors</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th scope="col">Token</th><th scope="col">Hex</th><th scope="col">On navy</th><th scope="col">Use</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">on-dark</td><td class="mono">#FFFFFF</td><td style="color:var(--spdc-on-dark)">Primary text</td><td>Headlines, body that matters</td></tr>
+      <tr><td class="mono">on-dark-dim</td><td class="mono">#C4CAD8</td><td style="color:var(--spdc-on-dark-dim)">Dim text</td><td>Subheads and body</td></tr>
+      <tr><td class="mono">on-dark-muted</td><td class="mono">#8A97B8</td><td style="color:var(--spdc-on-dark-muted)">Muted text</td><td>Secondary text</td></tr>
+      <tr><td class="mono">on-dark-faint</td><td class="mono">#6B79A3</td><td style="color:var(--spdc-on-dark-faint);font-size:var(--spdc-text-h3)">Faint</td><td>Non-essential large text only</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Contrast floors</h3>
+  <p>Measured, WCAG AA. Recompute with <code>python3 scripts/contrast.py</code> after any color change.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Whaler Green on navy</td><td class="mono">4.46</td><td>Large text only. Smaller green on dark uses Green Bright (6.23).</td></tr>
+      <tr><td>Whaler Green on white / Surface Light</td><td class="mono">3.66 / 3.36</td><td>Large text only</td></tr>
+      <tr><td>Green Bright on white / Surface Light</td><td class="mono">2.62 / 2.40</td><td>Never as text. Rules and underlines only.</td></tr>
+      <tr><td>Faint on navy / Navy Lift</td><td class="mono">3.80 / 3.40</td><td>Non-essential large text only</td></tr>
+      <tr><td>Muted on Navy Lift</td><td class="mono">5.01</td><td>Fine</td></tr>
+      <tr><td>Struck on white / Surface Light</td><td class="mono">2.99 / 2.75</td><td>Fails, which is why Struck Light exists</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Type</h2>
+  <p>Fraunces for display, upright, with SOFT 0 and WONK 0. IBM Plex Sans for text. IBM Plex Mono for labels of four words or fewer.</p>
+  <div class="scroll">
+  <table class="specimen">
+    <thead><tr><th scope="col">Step</th><th scope="col">Specimen</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">stat · 80</td><td class="sample display" style="font-size:var(--spdc-text-stat);line-height:1">78</td></tr>
+      <tr><td class="mono">display · 60</td><td class="sample display" style="font-size:var(--spdc-text-display)">Insights over data</td></tr>
+      <tr><td class="mono">h1 · 44</td><td class="sample display" style="font-size:var(--spdc-text-h1)">Page or slide title</td></tr>
+      <tr><td class="mono">h2 · 32</td><td class="sample display" style="font-size:var(--spdc-text-h2)">Major heading</td></tr>
+      <tr><td class="mono">h3 · 24</td><td class="sample display" style="font-size:var(--spdc-text-h3)">Section heading</td></tr>
+      <tr><td class="mono">lead · 20</td><td class="sample" style="font-size:var(--spdc-text-lead)">Subhead or lead paragraph</td></tr>
+      <tr><td class="mono">body · 16</td><td class="sample">Body text in IBM Plex Sans</td></tr>
+      <tr><td class="mono">small · 14</td><td class="sample" style="font-size:var(--spdc-text-small)">Captions, nav, controls</td></tr>
+      <tr><td class="mono">label · 12</td><td class="sample label">Data label</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Spacing</h2>
+  <p>A 4px base. Related things sit closer than separate groups, and a heading gets more space above it than below.</p>
+  <ul class="bars">
+    <li><span class="mono n">4</span><span class="bar" style="width:4px"></span></li>
+    <li><span class="mono n">8</span><span class="bar" style="width:8px"></span></li>
+    <li><span class="mono n">12</span><span class="bar" style="width:12px"></span></li>
+    <li><span class="mono n">16</span><span class="bar" style="width:16px"></span></li>
+    <li><span class="mono n">24</span><span class="bar" style="width:24px"></span></li>
+    <li><span class="mono n">32</span><span class="bar" style="width:32px"></span></li>
+    <li><span class="mono n">48</span><span class="bar" style="width:48px"></span></li>
+    <li><span class="mono n">64</span><span class="bar" style="width:64px"></span></li>
+    <li><span class="mono n">96</span><span class="bar" style="width:96px"></span></li>
+    <li><span class="mono n">128</span><span class="bar" style="width:128px"></span></li>
+  </ul>
+
+  <h2>Shape</h2>
+  <p>Sharp is the default. A panel gets a hairline or a lifted ground, never a border and a shadow together.</p>
+  <div class="radii">
+    <div style="border-radius:var(--spdc-radius-none)"><span class="mono">0</span><br>Default</div>
+    <div style="border-radius:var(--spdc-radius-sm)"><span class="mono">2px</span><br>Inputs</div>
+    <div style="border-radius:var(--spdc-radius-md)"><span class="mono">4px</span><br>Panels, at most</div>
+  </div>
+
+  <h2>The matchup seam</h2>
+  <p>The one signature. A quiet hairline that becomes the divider where two real options meet. The winner is underlined and the loser is struck through, so the result never rests on color. One per piece.</p>
+  <div class="matchup" role="group" aria-label="Matchup: data loses to insights">
+    <div class="side display lose">Data</div>
+    <div class="seam" aria-hidden="true"><span class="label">vs</span></div>
+    <div class="side display win">Insights</div>
+  </div>
+  <p>A room full of dashboards still has to decide something. The piece has to say why one side wins, or the pair is a slogan and gets cut.</p>
+
+  <div class="light">
+    <h3>The light breather</h3>
+    <p>One per sequence, to mark a turn. Surface Light ground, ink text. Green text here must be large; Green Bright is never text on a light ground.</p>
+  </div>
+
+  <h2>Motion</h2>
+  <p>Mostly still. 150ms for small state changes, 200ms for panels, ease-out, transforms and opacity only. Content is visible without JavaScript, and reduced-motion drops every transition to instant.</p>
+
+  <h2>Not spdc</h2>
+  <ul class="rules">
+    <li>Gradients, glows, halos or glass of any kind.</li>
+    <li>Green on more than one thing per surface.</li>
+    <li>Italic serif heroes, or Fraunces left soft and wonky.</li>
+    <li>A kicker or an index on a web page or a document. They belong to decks.</li>
+    <li>Nested cards, side-tab stripes, icon tiles over headings, grids of identical cards, radii above 4px.</li>
+    <li>Motion that loops for attention: bounce, pulse, marquee, hover zoom.</li>
+    <li>Hand-coded illustrations and mascots.</li>
+    <li>Warm cream or beige grounds, centered body text, gray text on navy.</li>
+  </ul>
+
+  <footer>Shawn Pillow · spdc industries. Tokens live in <code>tokens.json</code>.</footer>
+</main>
+</body>
+</html>
