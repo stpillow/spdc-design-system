@@ -1,0 +1,12 @@
+{
+  "name": "spdc-design-system",
+  "version": "0.2.0",
+  "description": "Design tokens for the spdc visual identity",
+  "license": "UNLICENSED",
+  "private": true,
+  "files": ["tokens.css", "tokens.json", "DESIGN.md"],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json"
+  }
+}

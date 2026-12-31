@@ -13,7 +13,17 @@ The source of truth for the spdc visual identity: Duke navy, Whaler green (ratio
 
 ## Using it
 
-Web: copy or import `tokens.css` and build against the variables.
+Web: install the repo as a dependency, pinned to a commit, and import `tokens.css`.
+
+```bash
+npm install github:stpillow/spdc-design-system#<commit>
+```
+
+```css
+@import "spdc-design-system/tokens.css";
+```
+
+Or copy `tokens.css` in. Either way, build against the variables.
 
 ```css
 @import "./tokens.css";
